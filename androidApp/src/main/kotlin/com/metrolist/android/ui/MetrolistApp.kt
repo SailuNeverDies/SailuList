@@ -702,7 +702,6 @@ fun MetrolistApp(
         }
         PlaylistSaveFeedback(snackbarHostState)
         val addToPlaylist = rememberSongsPlaylistAdder(database)
-        val downloadRequests by downloadManager.requests.collectAsState()
 
         val currentSong by playerConnection.currentSong.collectAsState(initial = null)
         val isPlaying by playerConnection.isPlaying.collectAsState()
@@ -1545,7 +1544,7 @@ fun MetrolistApp(
                                                         }
                                                     }
                                                     if (displayedTopBarRoute == Screen.Library &&
-                                                        downloadRequests.any { it.state.isRunnable }
+                                                        hasRunnableDownloads(downloadManager)
                                                     ) {
                                                         TopBarIconButton(
                                                             floating = useFloatingTopBar,
@@ -2206,6 +2205,12 @@ private fun TopBarProfileAvatar(
             }
         }
     }
+}
+
+@Composable
+private fun hasRunnableDownloads(manager: SongDownloadManager): Boolean {
+    val requests = manager.requests.collectAsStateWithLifecycle()
+    return remember(requests) { derivedStateOf { requests.value.any { it.state.isRunnable } } }.value
 }
 
 @Composable

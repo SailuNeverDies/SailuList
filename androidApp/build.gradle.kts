@@ -6,6 +6,7 @@ import com.android.build.api.instrumentation.ClassData
 import com.android.build.api.instrumentation.FramesComputationMode
 import com.android.build.api.instrumentation.InstrumentationParameters
 import com.android.build.api.instrumentation.InstrumentationScope
+import com.android.build.api.variant.ResValue
 import org.gradle.api.DefaultTask
 import org.gradle.api.file.ConfigurableFileCollection
 import org.gradle.api.file.DirectoryProperty
@@ -57,6 +58,8 @@ abstract class GenerateAndroidStringsTask : DefaultTask() {
                 required += "${match.groupValues[1]}/${match.groupValues[2]}"
             }
         }
+        // Shortcut action resources come from the variant application ID.
+        required.removeAll { it.startsWith("string/shortcut_action_") }
         val builder =
             DocumentBuilderFactory
                 .newInstance()
@@ -294,7 +297,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.metrolist.music"
+        applicationId = "com.sailulist.music"
         minSdk = 24
         targetSdk = 37
         versionCode = 157
@@ -322,28 +325,6 @@ android {
         }
     }
 
-    val keystorePath = System.getenv("KEYSTORE_PATH") ?: ""
-    val storePassword = System.getenv("KEYSTORE_PASSWORD") ?: ""
-    val keyAliasName = System.getenv("KEY_ALIAS") ?: ""
-    val keyPasswordVal = System.getenv("KEY_PASSWORD") ?: ""
-
-    val hasReleaseSigning =
-        keystorePath.isNotBlank() &&
-            storePassword.isNotBlank() &&
-            keyAliasName.isNotBlank() &&
-            keyPasswordVal.isNotBlank()
-
-    if (hasReleaseSigning) {
-        signingConfigs {
-            create("release")
-        }
-        val releaseConfig = signingConfigs["release"]
-        releaseConfig.storeFile = File(keystorePath)
-        releaseConfig.storePassword = storePassword
-        releaseConfig.keyAlias = keyAliasName
-        releaseConfig.keyPassword = keyPasswordVal
-    }
-
     buildTypes {
         release {
             isMinifyEnabled = true
@@ -354,7 +335,14 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
             )
-            signingConfig = if (hasReleaseSigning) signingConfigs["release"] else null
+            // Production signing happens only in the isolated signSailuList task.
+            signingConfig = null
+            isDebuggable = false
+        }
+        create("optimized") {
+            initWith(getByName("release"))
+            matchingFallbacks += "release"
+            isCrunchPngs = true
         }
         create("benchmark") {
             initWith(getByName("release"))
@@ -366,6 +354,7 @@ android {
         }
         debug {
             applicationIdSuffix = ".debug"
+            buildConfigField("Boolean", "UPDATER_ENABLED", "false")
             manifestPlaceholders["appLabel"] = "@string/app_name_debug"
         }
     }
@@ -379,9 +368,12 @@ android {
     buildFeatures {
         compose = true
         buildConfig = true
+        resValues = true
     }
 
     sourceSets {
+        // initWith copies build settings, but not the release-only Sentry manifest.
+        getByName("optimized").manifest.srcFile("src/standardRelease/AndroidManifest.xml")
         getByName("test").resources.directories +=
             rootProject
                 .project(
@@ -463,6 +455,12 @@ androidComponents {
         }
     }
     onVariants { variant ->
+        listOf("SEARCH", "LIBRARY", "CRASH_LOGS").forEach { action ->
+            variant.resValues.put(
+                variant.makeResValueKey("string", "shortcut_action_${action.lowercase()}"),
+                variant.applicationId.map { ResValue("$it.action.$action", null) },
+            )
+        }
         variant.sources.res?.addGeneratedSourceDirectory(generateAndroidStrings, GenerateAndroidStringsTask::outputDirectory)
         variant.instrumentation.transformClassesWith(NavDisplayZIndexFallback::class.java, InstrumentationScope.ALL) {}
         variant.instrumentation.setAsmFramesComputationMode(FramesComputationMode.COMPUTE_FRAMES_FOR_INSTRUMENTED_METHODS)
@@ -490,6 +488,7 @@ androidComponents {
 }
 
 // BuildType.initWith does not inherit variant-specific dependencies.
+configurations["optimizedImplementation"].extendsFrom(configurations["releaseImplementation"])
 configurations["benchmarkImplementation"].extendsFrom(configurations["releaseImplementation"])
 
 configurations
@@ -498,6 +497,7 @@ configurations
             setOf(
                 "standardDebugRuntimeClasspath",
                 "standardReleaseRuntimeClasspath",
+                "standardOptimizedRuntimeClasspath",
                 "standardBenchmarkRuntimeClasspath",
                 "fossReleaseRuntimeClasspath",
             )
@@ -507,6 +507,7 @@ configurations
 
 // AGP creates a dependency configuration for a flavor and a build type together only when the build
 // initializes it, so the crash-reporting SDK is declared per variant instead of per build type.
+val standardOptimizedImplementation = configurations.create("standardOptimizedImplementation")
 val standardReleaseImplementation = configurations.create("standardReleaseImplementation")
 val standardBenchmarkImplementation = configurations.create("standardBenchmarkImplementation")
 
@@ -560,6 +561,7 @@ dependencies {
 
     if (includeCrashReporting) {
         standardReleaseImplementation(libs.sentry.android.ndk)
+        standardOptimizedImplementation(libs.sentry.android.ndk)
         standardBenchmarkImplementation(libs.sentry.android.ndk)
     }
 
@@ -582,4 +584,31 @@ tasks.matching { it.name.endsWith("UnitTestJavaRes") }.configureEach {
 
 tasks.withType<Test>().configureEach {
     jvmArgs("--enable-native-access=ALL-UNNAMED", "--sun-misc-unsafe-memory-access=allow")
+}
+
+// Keep secrets out of the Gradle process, task inputs and configuration cache.
+// Both delivery variants go through the same local signing and certificate check.
+val sailuSdk = androidComponents.sdkComponents.sdkDirectory
+val sailuBuildTools = android.buildToolsVersion
+val sailuSigner = rootProject.file("scripts/SailuListSigner.java")
+val sailuJava = File(System.getProperty("java.home"), if (System.getProperty("os.name").startsWith("Windows")) "bin/java.exe" else "bin/java")
+val sailuOutputs = layout.buildDirectory.dir("outputs/apk/standard")
+listOf("initializeSailuListSigning", "signSailuList").forEach { taskName ->
+    tasks.register<Exec>(taskName) {
+        group = "distribution"
+        val initialize = taskName == "initializeSailuListSigning"
+        if (!initialize) dependsOn("assembleStandardRelease", "assembleStandardOptimized")
+        workingDir(rootProject.projectDir)
+        commandLine(
+            sailuJava,
+            "-cp",
+            sailuSdk.get().file("build-tools/$sailuBuildTools/lib/apksigner.jar").asFile,
+            sailuSigner,
+            if (initialize) "initialize" else "sign",
+            sailuOutputs.get().file("release/androidApp-standard-release-unsigned.apk").asFile,
+            sailuOutputs.get().file("optimized/androidApp-standard-optimized-unsigned.apk").asFile,
+            appVersion,
+            sailuSdk.get().dir("build-tools/$sailuBuildTools").asFile,
+        )
+    }
 }

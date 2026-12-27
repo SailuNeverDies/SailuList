@@ -7,7 +7,7 @@
 set -euo pipefail
 
 repo=$1 commit=$2 version_name=$3 version_code=$4
-app=com.metrolist.music
+app=com.sailulist.music
 vagrant_home=/home/vagrant
 data=/builds/fdroid/fdroiddata
 server=/opt/fdroidserver

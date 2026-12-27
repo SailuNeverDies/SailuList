@@ -38,20 +38,22 @@ internal fun ImageLoadingPlaceholder(
     }
     var shimmerActive by remember { mutableStateOf(false) }
     val lifecycle = LocalLifecycleOwner.current.lifecycle
-    val progress = remember { Animatable(-1f) }
     LaunchedEffect(lifecycle) {
         // Delay shimmer so memory and fast disk cache hits never spin up an animation during scroll.
         delay(SHIMMER_DELAY_MS)
         shimmerActive = true
+    }
+    if (!shimmerActive) {
+        Box(modifier = modifier.clearAndSetSemantics { }.background(base))
+        return
+    }
+    val progress = remember { Animatable(-1f) }
+    LaunchedEffect(lifecycle, progress) {
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             if (progress.value < 2f) {
                 progress.animateTo(2f, repeatable(3, tween(1_100), RepeatMode.Restart))
             }
         }
-    }
-    if (!shimmerActive) {
-        Box(modifier = modifier.clearAndSetSemantics { }.background(base))
-        return
     }
     val highlight = MaterialTheme.colorScheme.surfaceVariant
     Box(
