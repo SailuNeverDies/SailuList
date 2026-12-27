@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 510">
+<defs>
+<linearGradient id="night" x2=".4" y2="1"><stop stop-color="#16144e"/><stop offset="1" stop-color="#5754cf"/></linearGradient>
+<linearGradient id="planet" x2=".4" y2=".9"><stop stop-color="#b5ffe6"/><stop offset=".42" stop-color="#45d6df"/><stop offset="1" stop-color="#2523a2"/></linearGradient>
+<path id="flare" fill="#fffccb" d="M0-22Q2-2 16 0Q2 2 0 22Q-2 2-16 0Q-2-2 0-22"/>
+<pattern id="stars" width="147" height="109" patternUnits="userSpaceOnUse"><circle cx="35" cy="18" r="2" fill="#ecf8ff"/><circle cx="99" cy="91" r="1.4" fill="#e4fee9"/><circle cx="72" cy="34" r="1.2" fill="#b9efff"/></pattern>
+</defs>
+<path fill="url(#night)" d="M0 0H600V510H0z"/>
+<path fill="url(#stars)" d="M0 0H600V510H0z"/>
+<g transform="translate(310 235) rotate(-25)">
+<ellipse rx="275" ry="55" fill="none" stroke="#ffbb83" stroke-width="31"/>
+<circle r="156" fill="url(#planet)"/>
+<path fill="#4b8cda" opacity=".42" d="M-124-94q134 28 250 2l12 19q-104 23-276 0zm-23 145q180 20 294 2l-6 15q-172 13-283-1z"/>
+<path d="M-275 0a275 55 0 0 0 550 0" fill="none" stroke="#ffbb83" stroke-width="31"/>
+<ellipse rx="304" ry="79" fill="none" stroke="#fbb1e3" stroke-width="5" stroke-dasharray="755 770"/>
+</g>
+<circle cx="122" cy="113" r="36" fill="#fc8bb5"/><circle cx="487" cy="340" r="49" fill="#b7fb70"/>
+<use href="#flare" x="165" y="188"/><use href="#flare" x="415" y="58"/><use href="#flare" x="374" y="413"/>
+<path fill="#977afa" d="M0 413q244 159 600-11v108H0z"/>
+<path fill="#4032a6" d="M0 463q181 113 600-29v76H0z"/>
+</svg>

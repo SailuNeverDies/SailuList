@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#111112">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Explore SailuList for Android. Discover music, follow translated lyrics and listen together.">
+<title>SailuList • Music for Android</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+<script defer src="site.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+<symbol id="spark" viewBox="0 0 50 50"><path fill="currentColor" d="M25 0Q28 22 50 25Q28 28 25 50Q22 28 0 25Q22 22 25 0"/></symbol>
+<symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2.2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.8 2.7 1.3 3.4 1 .1-.7.4-1.2.7-1.5-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.7.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.1v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .7Z"/></symbol>
+</svg>
+<header id="top">
+<a class="brand" href="#top"><img src="logo.png" alt="">SailuList</a>
+<nav><a href="#features">Features</a><a href="#install">How to install</a><a href="#faq">FAQ</a></nav>
+<div class="actions"><button id="motion" aria-label="Pause animations" title="Pause animations"><svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button>
+<a class="repo" href="https://github.com/MetrolistGroup/Metrolist" aria-label="Original project on GitHub"><svg class="icon"><use href="#github"/></svg><span>GitHub</span></a></div>
+</header>
+<main>
+<section class="hero">
+<div class="copy">
+<div class="tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 18a11 11 0 0 1 22 0H1M7 10 4 5m13 5 3-5" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><g fill="var(--surface)"><circle cx="7" cy="14" r="1.15"/><circle cx="17" cy="14" r="1.15"/></g></svg>Android 7+ <i></i> v14.2.0</div>
+<h1>SailuList<svg aria-hidden="true" viewBox="0 0 72 72"><path d="M36 6v60M6 36h60M15 15l42 42m0-42L15 57" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round"/></svg></h1>
+<p>Listen to YouTube Music ad-free on Android. Follow the lyrics, share a listening session, and make the player yours.</p>
+<div class="cta"><a class="primary" href="https://github.com/SailuNeverDies/SailuList/releases/download/v14.2.0/SailuList-14.2.0-release.apk" download><svg class="icon"><use href="#download"/></svg>Download APK</a><a href="#features" class="secondary">Explore features <svg class="icon" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></div>
+<small>16.2 MB <i></i> Universal APK <i></i> <a href="#install">Installation guide</a></small>
+<p class="build-note">Unofficial, debug-signed build. Keep Play Protect on. If it flags the app as harmful, don’t install it.</p>
+</div>
+<div class="scene" role="group" aria-label="Interactive record player. Silent animation.">
+<svg class="flower" viewBox="-250 -250 500 500" aria-hidden="true"><path id="bloom" fill="currentColor"/></svg>
+<svg class="twinkle one" aria-hidden="true"><use href="#spark"/></svg><svg class="twinkle two" aria-hidden="true"><use href="#spark"/></svg>
+<button class="record" aria-label="Flip record to change artwork and colors">
+<span class="vinyl"><span class="label"><img src="logo.png" alt=""></span></span>
+<span class="hint">Flip the record<svg viewBox="0 0 76 66"><path d="M4 61C35 66 64 41 47 31S33 63 59 43Q75 30 68 6m-8 14 8-16 7 14"/></svg></span>
+</button>
+<div class="player">
+<div class="sleeve"><img class="art" draggable="false" alt="Sunset drive past palm trees on the coast" src="coast.svg"></div>
+<div class="track"><div aria-live="polite"><strong id="song">Sunset Drive</strong><span id="artist">Juniper Lane</span></div><button id="heart" aria-label="Like preview track" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M12 21 3.6 12.6C-2 6.8 5.8-.8 12 5.6 18.2-.8 26 6.8 20.4 12.6Z"/></svg></button></div>
+<div class="controls"><span class="wave" aria-hidden="true"></span>
+<button id="prev" aria-label="Previous preview"><svg viewBox="0 0 24 24"><path d="M5 5h3v14H5zM19 5 8 12l11 7z"/></svg></button>
+<button id="play" aria-label="Start silent preview" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M6 3Q6 1 8 2L22 11Q23 12 22 13L8 22Q6 23 6 21Z"/></svg></button>
+<button id="next" aria-label="Next preview"><svg viewBox="0 0 24 24"><path d="M16 5h3v14h-3zM5 5l11 7-11 7z"/></svg></button>
+<span class="time">1:24</span></div>
+</div>
+<svg class="squiggle" viewBox="0 0 126 52" aria-hidden="true"><path d="M7 38Q8 4 30 21T68 19T96 25T119 7" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round"/></svg>
+</div>
+</section>
+<section id="features">
+<h2>Inside SailuList</h2>
+<div class="grid">
+<button aria-haspopup="dialog" class="card lilac">
+<span class="illustration lyrics" aria-hidden="true"><span>Under a violet sky</span><span>Chasing the sunset</span><span>All the way home</span></span>
+<strong>Synced lyrics</strong><span>Follow each line with translations and romanization.</span>
+</button>
+<button aria-haspopup="dialog" class="card coral">
+<span class="illustration friends" aria-hidden="true">
+<svg viewBox="0 0 320 155">
+<g transform="translate(115 83) rotate(-17)"><path fill="#ff957e" d="M0-52C25-83 43-56 42-37 75-40 76-6 58 6 79 31 56 53 31 45 18 76-10 74-20 52-54 68-66 39-53 19-90 1-65-31-45-29-55-59-19-74 0-52Z"/><path class="face" d="M-20-16v11m31-11v11M-24 13q19 25 44-2"/></g>
+<g transform="translate(207 77) rotate(14)"><rect x="-59" y="-59" width="118" height="118" rx="44" fill="#ffd2c0"/><path class="face" d="M-13-17v11m30-11v11M-21 10q16 26 44 1"/></g>
+<path fill="#ffe58d" d="M162 0q3 21 22 22-20 2-22 23-3-21-22-23 20-1 22-22"/>
+</svg></span>
+<strong>Listen Together</strong><span>Stay in sync with friends, wherever they’re listening.</span></button>
+<button aria-haspopup="dialog" class="card mint">
+<span class="illustration cast" aria-hidden="true"><svg viewBox="0 0 320 155">
+<g transform="rotate(9 175 78)">
+<rect x="134" y="15" width="113" height="125" rx="26" fill="#c6f68d"/>
+<circle cx="190" cy="92" r="35" fill="#183524"/><circle cx="190" cy="92" r="18" fill="#93d39c"/>
+<rect x="171" y="31" width="37" height="11" rx="5.5" fill="#183524"/>
+</g>
+<path d="M65 96q26 0 26 26M65 72q50 0 50 50M65 48q74 0 74 74" fill="none" stroke="#b0eeb5" stroke-width="12" stroke-linecap="round" transform="rotate(-12 65 122)"/>
+<circle cx="65" cy="122" r="7" fill="#b0eeb5"/></svg></span>
+<strong>Cast your music</strong><span>Play through Google Cast, F-Cast, Sonos or DLNA devices.</span></button>
+</div>
+</section>
+<section id="install"><div><h2>Install SailuList</h2>
+<p>Requires Android 7 or newer. SailuList shares the original app’s package ID and uses a different signing key. The two apps can’t be installed together. <strong>Back up your library before uninstalling the original.</strong></p>
+</div><ol><li>Download the APK on your Android device.</li><li>Keep Play Protect enabled and let it scan the file. If it flags or blocks the app, stop and delete the APK.</li><li>If you choose to install, open the APK and follow Android’s prompts. Revoke any temporary installation permission afterward.</li></ol>
+<a class="primary" href="https://github.com/SailuNeverDies/SailuList/releases/download/v14.2.0/SailuList-14.2.0-release.apk" download><svg class="icon"><use href="#download"/></svg>Download APK</a></section>
+<section id="faq"><h2>FAQ</h2>
+<details><summary>Where can I inspect the code?</summary><p>Start with the <a href="https://github.com/MetrolistGroup/Metrolist/tree/73aa21a0c40b58cd248aaaccd2338f1deb96ad26">Metrolist source used for this build</a>. <a href="https://github.com/SailuNeverDies/SailuList/releases/download/v14.2.0/SailuList-changes.zip" download>Download the SailuList source changes, build instructions and GPL license</a>.</p></details>
+<details><summary>Do I need to sign in?</summary><p>No. SailuList supports YouTube Music playback with or without signing in. This is an unofficial client. Using your account with it carries some risk.</p></details>
+<details><summary>What can I personalize?</summary><p>Change the player, mini player, thumbnails, background and fonts. You can also import playlists and connect Last.fm or ListenBrainz.</p></details>
+<details><summary>What’s different about this build?</summary><p>This optimized Android release uses SailuList branding and checks this website for update announcements. You choose when to download and install each update. It uses the same signing certificate as the previous SailuList APK.</p></details>
+<details><summary>How can I check my download?</summary><p>Compare the SHA-256 hash of the downloaded APK with this value.</p><code>9ad888549928f08ec0e2dd320a25332246bd0ba18d0531c2698c8d8816abebe1</code></details>
+</section>
+</main>
+<footer><a href="#top" class="brand"><img src="logo.png" alt="">SailuList</a><span>Personal Android build · <a href="https://github.com/MetrolistGroup/Metrolist">Original project &amp; credits</a> · <a href="https://github.com/MetrolistGroup/Metrolist/blob/main/LICENSE">GPL-3.0</a></span></footer>
+<dialog aria-labelledby="title"><button id="close" aria-label="Close tour">×</button><div id="demo" aria-hidden="true"></div><h2 id="title" aria-live="polite"></h2><p id="info"></p><div class="tour"><span id="step"></span><button class="primary" id="advance">Next feature →</button></div></dialog>
+</body></html>
