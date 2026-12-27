@@ -83,7 +83,7 @@ enum class UpdateFailure { CHECK, DOWNLOAD, DIGEST, INSTALL }
 
 object AppUpdateManager {
     const val CHANNEL_ID = "updates"
-    private const val SITE = "https://sailulist.vercel.app"
+    private const val SITE = "https://sailulist.vercel.app/production"
     private const val INSTALL_RESULT_NOTIFICATION_ID = 1401
     private const val INSTALL_PROMPT_NOTIFICATION_ID = 1402
     private const val MAX_APK_BYTES = 512L * 1024 * 1024

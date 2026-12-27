@@ -21,17 +21,17 @@
 <a class="brand" href="#top"><img src="logo.png" alt="">SailuList</a>
 <nav><a href="#features">Features</a><a href="#install">How to install</a><a href="#faq">FAQ</a></nav>
 <div class="actions"><button id="motion" aria-label="Pause animations" title="Pause animations"><svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button>
-<a class="repo" href="https://github.com/MetrolistGroup/Metrolist" aria-label="Original project on GitHub"><svg class="icon"><use href="#github"/></svg><span>GitHub</span></a></div>
+<a class="repo" href="https://github.com/SailuNeverDies/SailuList" aria-label="SailuList on GitHub"><svg class="icon"><use href="#github"/></svg><span>GitHub</span></a></div>
 </header>
 <main>
 <section class="hero">
 <div class="copy">
-<div class="tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 18a11 11 0 0 1 22 0H1M7 10 4 5m13 5 3-5" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><g fill="var(--surface)"><circle cx="7" cy="14" r="1.15"/><circle cx="17" cy="14" r="1.15"/></g></svg>Android 7+ <i></i> v14.2.0</div>
+<div class="tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 18a11 11 0 0 1 22 0H1M7 10 4 5m13 5 3-5" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><g fill="var(--surface)"><circle cx="7" cy="14" r="1.15"/><circle cx="17" cy="14" r="1.15"/></g></svg>Android 7+ <i></i> v14.2.0 Stable</div>
 <h1>SailuList<svg aria-hidden="true" viewBox="0 0 72 72"><path d="M36 6v60M6 36h60M15 15l42 42m0-42L15 57" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round"/></svg></h1>
 <p>Listen to YouTube Music ad-free on Android. Follow the lyrics, share a listening session, and make the player yours.</p>
-<div class="cta"><a class="primary" href="https://github.com/SailuNeverDies/SailuList/releases/download/v14.2.0/SailuList-14.2.0-release.apk" download><svg class="icon"><use href="#download"/></svg>Download APK</a><a href="#features" class="secondary">Explore features <svg class="icon" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></div>
+<div class="cta"><a class="primary" href="SailuList.apk" download><svg class="icon"><use href="#download"/></svg>Download APK</a><a href="#features" class="secondary">Explore features <svg class="icon" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></div>
 <small>16.2 MB <i></i> Universal APK <i></i> <a href="#install">Installation guide</a></small>
-<p class="build-note">Unofficial, debug-signed build. Keep Play Protect on. If it flags the app as harmful, don’t install it.</p>
+<p class="build-note">Independent, production-signed build. Already using SailuList? <a href="#install">Back up before switching.</a> Keep Play Protect on. If it flags the app as harmful, don’t install it.</p>
 </div>
 <div class="scene" role="group" aria-label="Interactive record player. Silent animation.">
 <svg class="flower" viewBox="-250 -250 500 500" aria-hidden="true"><path id="bloom" fill="currentColor"/></svg>
@@ -80,15 +80,15 @@
 </div>
 </section>
 <section id="install"><div><h2>Install SailuList</h2>
-<p>Requires Android 7 or newer. SailuList shares the original app’s package ID and uses a different signing key. The two apps can’t be installed together. <strong>Back up your library before uninstalling the original.</strong></p>
+<p>Android 7 or newer. SailuList now installs alongside Metrolist. <strong>Switching from an earlier SailuList build?</strong> Export a backup outside the old app, install this release and restore into the new app. Keep the old app until you’ve checked your library. You may need to sign in and download music again.</p>
 </div><ol><li>Download the APK on your Android device.</li><li>Keep Play Protect enabled and let it scan the file. If it flags or blocks the app, stop and delete the APK.</li><li>If you choose to install, open the APK and follow Android’s prompts. Revoke any temporary installation permission afterward.</li></ol>
-<a class="primary" href="https://github.com/SailuNeverDies/SailuList/releases/download/v14.2.0/SailuList-14.2.0-release.apk" download><svg class="icon"><use href="#download"/></svg>Download APK</a></section>
+<a class="primary" href="SailuList.apk" download><svg class="icon"><use href="#download"/></svg>Download APK</a></section>
 <section id="faq"><h2>FAQ</h2>
-<details><summary>Where can I inspect the code?</summary><p>Start with the <a href="https://github.com/MetrolistGroup/Metrolist/tree/73aa21a0c40b58cd248aaaccd2338f1deb96ad26">Metrolist source used for this build</a>. <a href="https://github.com/SailuNeverDies/SailuList/releases/download/v14.2.0/SailuList-changes.zip" download>Download the SailuList source changes, build instructions and GPL license</a>.</p></details>
+<details><summary>Where can I inspect the code?</summary><p><a href="https://github.com/SailuNeverDies/SailuList/tree/v14.2.0-stable">Browse the stable source</a> or <a href="https://github.com/SailuNeverDies/SailuList/releases/download/v14.2.0-stable/SailuList-14.2.0-source.tar.gz">download the full source with dependencies and license</a>.</p></details>
 <details><summary>Do I need to sign in?</summary><p>No. SailuList supports YouTube Music playback with or without signing in. This is an unofficial client. Using your account with it carries some risk.</p></details>
 <details><summary>What can I personalize?</summary><p>Change the player, mini player, thumbnails, background and fonts. You can also import playlists and connect Last.fm or ListenBrainz.</p></details>
-<details><summary>What’s different about this build?</summary><p>This optimized Android release uses SailuList branding and checks this website for update announcements. You choose when to download and install each update. It uses the same signing certificate as the previous SailuList APK.</p></details>
-<details><summary>How can I check my download?</summary><p>Compare the SHA-256 hash of the downloaded APK with this value.</p><code>9ad888549928f08ec0e2dd320a25332246bd0ba18d0531c2698c8d8816abebe1</code></details>
+<details><summary>What’s different about this build?</summary><p>This release uses its own Android package (com.sailulist.music) and production signing key. Install it manually once. Future updates will use the new SailuList update channel.</p></details>
+<details><summary>How can I check my download?</summary><p>Compare the SHA-256 hash of the downloaded APK with this value.</p><code>0cb9e02dd067a18a1b3c6b39025dd4f3c5424637f6827032c6843d8919771b81</code></details>
 </section>
 </main>
 <footer><a href="#top" class="brand"><img src="logo.png" alt="">SailuList</a><span>Personal Android build · <a href="https://github.com/MetrolistGroup/Metrolist">Original project &amp; credits</a> · <a href="https://github.com/MetrolistGroup/Metrolist/blob/main/LICENSE">GPL-3.0</a></span></footer>

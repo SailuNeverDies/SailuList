@@ -141,24 +141,29 @@ fun bucketedArtworkUrl(
 fun artworkCacheCandidates(
     url: String,
     resolvedSizePx: Int,
-): List<String> {
-    val requested = bucketedArtworkUrl(url, resolvedSizePx)
-    return (
-        listOf(requested) +
-            listOf(256, DEFAULT_ARTWORK_SIZE_PX, CANONICAL_ARTWORK_SIZE_PX, MAX_ARTWORK_SIZE_PX)
-                .filter { it >= resolvedSizePx }
-                .map { sizedArtworkUrl(url, it) }
-    ).distinct()
-}
+): List<String> =
+    buildList(4) {
+        fun addSize(size: Int) {
+            val candidate = sizedArtworkUrl(url, size)
+            if (candidate !in this) add(candidate)
+        }
+        if (resolvedSizePx <= 256) addSize(256)
+        if (resolvedSizePx <= DEFAULT_ARTWORK_SIZE_PX) addSize(DEFAULT_ARTWORK_SIZE_PX)
+        if (resolvedSizePx <= CANONICAL_ARTWORK_SIZE_PX) addSize(CANONICAL_ARTWORK_SIZE_PX)
+        addSize(MAX_ARTWORK_SIZE_PX)
+    }
 
 fun ImageLoader.cachedArtworkPreview(url: String?): Pair<MemoryCache.Key, MemoryCache.Value>? {
     if (url.isNullOrBlank()) return null
     val cache = memoryCache ?: return null
-    return (listOf(url) + artworkCacheCandidates(url, 1).reversed())
-        .firstNotNullOfOrNull { candidate ->
-            val key = MemoryCache.Key(candidate)
-            cache[key]?.let { key to it }
-        }
+    val original = MemoryCache.Key(url)
+    cache[original]?.let { return original to it }
+    for (candidate in artworkCacheCandidates(url, 1).asReversed()) {
+        if (candidate == url) continue
+        val key = MemoryCache.Key(candidate)
+        cache[key]?.let { return key to it }
+    }
+    return null
 }
 
 @Composable

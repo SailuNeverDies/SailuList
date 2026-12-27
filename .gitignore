@@ -23,7 +23,24 @@ local.properties
 .externalNativeBuild
 .cxx
 *.keystore
-!debug.keystore
+*.jks
+*.p12
+*.pfx
+*.key
+*.pk8
+*.pem
+*.jks.*
+*.keystore.*
+*signing*.properties
+*keystore*.properties
+key.properties
+.env
+.env.*
+*.apk
+*.apk.idsig
+*.aab
+*.apks
+/*.zip
 
 # Desktop
 *.dll
